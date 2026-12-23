@@ -7,7 +7,7 @@ Encodeur pour le format FastVideoDS. Utilisez [FastVideoDS Player-2](https://git
 - Encodeur mis à jour pour corriger des problèmes d'incompatibilité avec certains fichiers vidéos  
 - Mis à Jour avec FFMpeg 9.0.1, prends désormais en compte les nouveaux codecs vidéos
 - Lorsque la vidéo fait 208 lignes, alors que l'écran de la DS n'en fait que 192, la lecture de la vidéo plantait. Désormais l'encodeur réduit la largeur affichée (pillarboxing avec bandes noires sur les côtés) pour que la hauteur ne dépasse jamais l'écran, exactement comme du letterboxing mais sur l'axe horizontal.
-- Possibilité de normaliser le son lors de l'encodage (avec les fichiers .bat)
+- Possibilité de normaliser le son lors de l'encodage
   
   [FastVideoDS Encoder](https://www.hiraven.com/FastVideoDS/FastVideoDSEncoder.zip) prêt à l'emploi, fichier .bat inclus  
 
@@ -37,7 +37,7 @@ Encoder for the FastVideoDS format. Use [FastVideoDS Player-2](https://github.co
 - Encoder updated to fix compatibility issues with certain video files  
 - Updated to FFmpeg 9.0.1; now supports new video codecs
 - When the video was 208 lines tall, whilst the DS screen is only 192 lines tall, video playback would crash. Now, the encoder reduces the displayed width (pillarboxing with black bars on either side) so that the height never exceeds the screen, exactly like letterboxing but along the horizontal axis.
-- Option to normalise the audio during encoding (with .bat files)
+- Option to normalise the audio during encoding
 
   [FastVideoDS Encoder](https://www.hiraven.com/FastVideoDS/FastVideoDSEncoder.zip) ready to use, including .bat file  
 
