@@ -12,7 +12,7 @@ Encodeur pour le format FastVideoDS. Utilisez [FastVideoDS Player-2](https://git
   [FastVideoDS Encoder](https://www.hiraven.com/FastVideoDS/FastVideoDSEncoder.zip) prêt à l'emploi, fichier .bat inclus  
 
 Double clic sur le fichier .bat pour convertir tout un répertoire de vidéos avec le son original ou le son normalisé.  
-Glissé-déposé pour convertir une ou plusieurs vidéos, mais pas tout un répertoire, avec le son original ou le son normalisé.  
+Glisser-déposer pour convertir une ou plusieurs vidéos, mais pas tout un répertoire, avec le son original ou le son normalisé.  
 Un menu permet de choisir entre le son normal ou normalisé.  
 
 ## Utilisation manuelle  
