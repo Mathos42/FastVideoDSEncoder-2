@@ -19,7 +19,7 @@ namespace Gericom.FastVideoDSEncoder
             public string Output { get; set; }
         }
 
-        static void Main(string[] args)
+        static int Main(string[] args)
         {
             Console.WriteLine("FastVideoDS Encoder  original version by Gericom – Modified by Mathos");
 
@@ -27,7 +27,7 @@ namespace Gericom.FastVideoDSEncoder
             {
                 Console.WriteLine();
                 Console.WriteLine("This encoder requires a cpu with support for AVX2 instructions");
-                return;
+                return 1;
             }
 
             var parser = new Parser(with =>
@@ -38,11 +38,29 @@ namespace Gericom.FastVideoDSEncoder
             });
 
             var parserResult = parser.ParseArguments<Options>(args);
+            int exitCode = 0;
 
             parserResult.WithParsed(opt =>
             {
-                Console.WriteLine();
-                FvEncoder.Encode(opt.Input, opt.Output, opt.Jobs ?? (int)Math.Round(Environment.ProcessorCount / 1.5));
+                int jobs = opt.Jobs ?? Math.Max(1, (int)Math.Round(Environment.ProcessorCount / 1.5));
+                if (jobs < 1)
+                {
+                    Console.Error.WriteLine($"Invalid job count ({jobs}). The -j value must be at least 1.");
+                    exitCode = 1;
+                    return;
+                }
+
+                try
+                {
+                    Console.WriteLine();
+                    FvEncoder.Encode(opt.Input, opt.Output, jobs);
+                }
+                catch (Exception ex)
+                {
+                    Console.Error.WriteLine();
+                    Console.Error.WriteLine($"Error: {ex.Message}");
+                    exitCode = 1;
+                }
             });
 
             parserResult.WithNotParsed(errs =>
@@ -60,7 +78,10 @@ namespace Gericom.FastVideoDSEncoder
                 });
 
                 Console.WriteLine(helpText);
+                exitCode = 1;
             });
+
+            return exitCode;
         }
     }
 }

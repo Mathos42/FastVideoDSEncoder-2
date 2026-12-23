@@ -51,9 +51,9 @@ namespace Gericom.FastVideoDSEncoder
         public static (byte[] data, AdpcmState lastState) Encode(ReadOnlySpan<short> samples, AdpcmState state,
             bool emitHeader)
         {
-            if ((samples.Length & 7) != 0)
-                throw new Exception("Samples should be a multiple of 8");
-            var   result     = new byte[4 + samples.Length / 2];
+            if (samples.Length == 0 || (samples.Length & 7) != 0)
+                throw new ArgumentException("Samples length should be a non-zero multiple of 8", nameof(samples));
+            var   result     = new byte[(emitHeader ? 4 : 0) + samples.Length / 2];
             var   resultSpan = result.AsSpan();
             int   idx;
             short last;
@@ -149,11 +149,11 @@ namespace Gericom.FastVideoDSEncoder
 
         public static short[] Decode(ReadOnlySpan<byte> samples)
         {
-            if ((samples.Length & 3) != 0)
-                throw new Exception("Samples should be a multiple of 4 bytes");
+            if (samples.Length < 4 || (samples.Length & 3) != 0)
+                throw new ArgumentException("Samples length should be at least 4 bytes and a multiple of 4 bytes", nameof(samples));
             var   outSamples = new short[(samples.Length - 4) * 2];
             short last       = samples.ReadLe<short>(0);
-            int   idx        = samples.ReadLe<ushort>(2);
+            int   idx        = Math.Clamp((int)samples.ReadLe<ushort>(2), 0, 88);
             int   offset     = 4;
             for (int i = 0; i < outSamples.Length; i += 8)
             {

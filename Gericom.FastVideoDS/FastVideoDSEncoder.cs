@@ -348,9 +348,7 @@ namespace Gericom.FastVideoDS
                     int alevel = Math.Abs(level);
                     int score;
 
-                    int unquantCoeff = (alevel * DeQTab4P[i >> 4]) >> 3;
-                    unquantCoeff =   (unquantCoeff + 4) >> 3;
-                    unquantCoeff <<= 3 + 3;
+                    int unquantCoeff = alevel * DeQTab4P[0];
 
                     int distortion = (unquantCoeff - dc) * (unquantCoeff - dc);
                     level += 64;

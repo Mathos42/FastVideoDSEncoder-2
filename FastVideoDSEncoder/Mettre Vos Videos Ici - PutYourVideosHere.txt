@@ -1,13 +1,7 @@
-Mettre vos vidéos ici puis lancez le fichier bat dont vous avez besoin
-
-Place your videos here, then run the BAT file you need
+Placez vos vidéos ici puis lancez FastVideoDS.bat (double-clic pour tout le dossier, ou glissé-déposé d'une ou plusieurs vidéos).
+Un menu vous permet de choisir entre l'audio original et l'audio normalisé.
 
 -----
 
-Encodage_repertoire - Normalise / Directory_encoding - Normalised
-
-FastVideoDS_Normalise / FastVideoDS_Normalised
-
-Encodage_repertoire / Directory_encoding
-
-FastvideoDS / FastvideoDS
+Place your videos here, then run FastVideoDS.bat (double-click to convert the whole folder, or drag and drop one or more videos).
+A menu lets you choose between original audio and normalised audio.

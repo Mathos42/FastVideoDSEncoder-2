@@ -87,14 +87,14 @@ namespace Gericom.FastVideoDS
                 }
 
                 int val = dct[i];
-                if (val + 64 < 128)
+                if (val >= -64 && val < 64)
                     bitCount += BitLengthTable[(skip * 128) + (val + 64)];
                 else
                     bitCount += 28;
                 skip = 0;
             }
 
-            if (dct[lastNonZero] + 64 < 128)
+            if (dct[lastNonZero] >= -64 && dct[lastNonZero] < 64)
                 bitCount += BitLengthTable[128 * 64 + (skip * 128) + (dct[lastNonZero] + 64)];
             else
                 bitCount += 28;
